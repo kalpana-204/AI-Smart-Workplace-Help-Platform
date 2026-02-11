@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iColleague - Virtual Employee Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Panel Overlay -->
+        <div class="panel-overlay" id="panelOverlay"></div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="mainContent">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="logo-section">
+                    <div class="logo-icon">iC</div>
+                    <span class="logo-text">iColleague</span>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn" id="chatHistoryBtn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>History</span>
+                    </button>
+                    <button class="header-btn danger" id="clearChatBtn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
+                        <span>Clear</span>
+                    </button>
+                    <button class="toggle-panel-btn" id="togglePanelBtn" title="Open Side Panel">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <line x1="9" y1="3" x2="9" y2="21"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Container -->
+            <div class="chat-container">
+                <!-- Welcome / Quick Actions -->
+                <div class="welcome-message" id="welcomeSection">
+                    <div class="welcome-icon">👋</div>
+                    <h2>Hello! How can I help?</h2>
+                    <p>Ask about colleagues, processes, or get quick assistance</p>
+                    
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" data-query="Leave Process">
+                            <span class="icon">📋</span>
+                            <span>Leave Process</span>
+                        </button>
+                        <button class="quick-action-btn" data-query="Contact Info">
+                            <span class="icon">👥</span>
+                            <span>Contact Info</span>
+                        </button>
+                        <button class="quick-action-btn" data-query="IT Help Desk">
+                            <span class="icon">🛠️</span>
+                            <span>IT Help Desk</span>
+                        </button>
+                        <button class="quick-action-btn" data-query="Policy Documents">
+                            <span class="icon">📄</span>
+                            <span>Policies</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Messages Area -->
+                <div class="messages-area" id="messagesArea">
+                    <!-- Messages will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-container">
+                    <button class="icon-btn attach-btn" title="Attach file">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                        </svg>
+                    </button>
+                    <input type="text" class="input-field" id="messageInput" placeholder="Type your question..." autocomplete="off">
+                    <button class="icon-btn voice-btn" title="Voice input">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="23"/>
+                            <line x1="8" y1="23" x2="16" y2="23"/>
+                        </svg>
+                    </button>
+                    <button class="icon-btn send-btn" id="sendBtn" title="Send message">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Side Panel -->
+        <aside class="side-panel" id="sidePanel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <line x1="9" y1="3" x2="9" y2="21"/>
+                    </svg>
+                    Side Panel
+                </div>
+                <button class="close-panel-btn" id="closePanelBtn" title="Close Panel">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="panel-content">
+                <!-- Quick Actions -->
+                <div class="panel-section">
+                    <div class="section-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                        Quick Actions
+                    </div>
+                    <div class="quick-actions-grid">
+                        <div class="quick-action-item" data-action="leave">
+                            <div class="icon">📋</div>
+                            <div class="label">New Leave</div>
+                        </div>
+                        <div class="quick-action-item" data-action="colleague">
+                            <div class="icon">👥</div>
+                            <div class="label">Find Colleague</div>
+                        </div>
+                        <div class="quick-action-item" data-action="expense">
+                            <div class="icon">📄</div>
+                            <div class="label">Submit Expense</div>
+                        </div>
+                        <div class="quick-action-item" data-action="it">
+                            <div class="icon">🛠️</div>
+                            <div class="label">IT Help Ticket</div>
+                        </div>
+                        <div class="quick-action-item" data-action="room">
+                            <div class="icon">🏢</div>
+                            <div class="label">Book Room</div>
+                        </div>
+                        <div class="quick-action-item" data-action="policies">
+                            <div class="icon">📚</div>
+                            <div class="label">View Policies</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat History -->
+                <div class="panel-section">
+                    <div class="section-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        Chat History
+                    </div>
+                    <div class="panel-list" id="chatHistoryList">
+                        <!-- Today -->
+                        <div class="date-header">Today</div>
+                        <div class="panel-item" data-type="history" data-query="HR contact search">
+                            <div class="panel-item-title">
+                                <span class="icon">💬</span>
+                                HR contact search
+                            </div>
+                        </div>
+                        <div class="panel-item" data-type="history" data-query="Leave process">
+                            <div class="panel-item-title">
+                                <span class="icon">💬</span>
+                                Leave process
+                            </div>
+                        </div>
+                        
+                        <!-- Yesterday -->
+                        <div class="date-header">Yesterday</div>
+                        <div class="panel-item" data-type="history" data-query="IT support ticket">
+                            <div class="panel-item-title">
+                                <span class="icon">💬</span>
+                                IT support ticket
+                            </div>
+                        </div>
+                        <div class="panel-item" data-type="history" data-query="Expense form">
+                            <div class="panel-item-title">
+                                <span class="icon">💬</span>
+                                Expense form
+                            </div>
+                        </div>
+                        
+                        <!-- Last Week -->
+                        <div class="date-header">Last Week</div>
+                        <div class="panel-item" data-type="history" data-query="Policy questions">
+                            <div class="panel-item-title">
+                                <span class="icon">💬</span>
+                                Policy questions
+                            </div>
+                        </div>
+                        <div class="panel-item" data-type="history" data-query="Meeting room booking">
+                            <div class="panel-item-title">
+                                <span class="icon">💬</span>
+                                Meeting room booking
+                            </div>
+                        </div>
+                    </div>
+                    <button class="action-btn" id="viewAllHistoryBtn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                        View All History
+                    </button>
+                </div>
+
+                <!-- Saved Items -->
+                <div class="panel-section">
+                    <div class="section-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                        Saved Items
+                    </div>
+                    <div class="panel-list">
+                        <div class="panel-item">
+                            <div class="panel-item-header">
+                                <div class="panel-item-title">
+                                    <span class="icon">👤</span>
+                                    James Wilson
+                                </div>
+                            </div>
+                            <div class="panel-item-subtitle">HR Manager</div>
+                        </div>
+                        <div class="panel-item">
+                            <div class="panel-item-header">
+                                <div class="panel-item-title">
+                                    <span class="icon">📋</span>
+                                    Leave Request Process
+                                </div>
+                            </div>
+                            <div class="panel-item-subtitle">Steps & forms</div>
+                        </div>
+                        <div class="panel-item">
+                            <div class="panel-item-header">
+                                <div class="panel-item-title">
+                                    <span class="icon">🛠️</span>
+                                    IT Emergency Contact
+                                </div>
+                                <span class="badge">911</span>
+                            </div>
+                            <div class="panel-item-subtitle">Ext. 911</div>
+                        </div>
+                        <div class="panel-item">
+                            <div class="panel-item-header">
+                                <div class="panel-item-title">
+                                    <span class="icon">🏠</span>
+                                    Remote Work Policy
+                                </div>
+                                <span class="panel-item-action">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7 10 12 15 17 10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div class="panel-item-subtitle">Version 3.2</div>
+                        </div>
+                    </div>
+                    <button class="action-btn" id="addSavedBtn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        Add Current Chat
+                    </button>
+                </div>
+
+                <!-- Department Contacts -->
+                <div class="panel-section">
+                    <div class="section-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        Departments
+                    </div>
+                    
+                    <!-- HR -->
+                    <div class="department-group">
+                        <div class="department-name">Human Resources</div>
+                        <div class="contact-item" data-dept="hr" data-name="James Wilson">
+                            <div class="contact-avatar">JW</div>
+                            <div class="contact-info">
+                                <div class="contact-name">James Wilson</div>
+                                <div class="contact-role">HR Manager</div>
+                            </div>
+                        </div>
+                        <div class="contact-item" data-dept="hr" data-name="Sarah Miller">
+                            <div class="contact-avatar">SM</div>
+                            <div class="contact-info">
+                                <div class="contact-name">Sarah Miller</div>
+                                <div class="contact-role">HR Specialist</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- IT -->
+                    <div class="department-group">
+                        <div class="department-name">Information Technology</div>
+                        <div class="contact-item" data-dept="it" data-name="Robert Kim">
+                            <div class="contact-avatar" style="background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);">RK</div>
+                            <div class="contact-info">
+                                <div class="contact-name">Robert Kim</div>
+                                <div class="contact-role">IT Director</div>
+                            </div>
+                        </div>
+                        <div class="contact-item" data-dept="it" data-name="Marcus Rodriguez">
+                            <div class="contact-avatar" style="background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);">MR</div>
+                            <div class="contact-info">
+                                <div class="contact-name">Marcus Rodriguez</div>
+                                <div class="contact-role">IT Support</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Finance -->
+                    <div class="department-group">
+                        <div class="department-name">Finance</div>
+                        <div class="contact-item" data-dept="finance" data-name="David Chen">
+                            <div class="contact-avatar" style="background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);">DC</div>
+                            <div class="contact-info">
+                                <div class="contact-name">David Chen</div>
+                                <div class="contact-role">Finance Manager</div>
+                            </div>
+                        </div>
+                        <div class="contact-item" data-dept="finance" data-name="Michael Thompson">
+                            <div class="contact-avatar" style="background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%);">MT</div>
+                            <div class="contact-info">
+                                <div class="contact-name">Michael Thompson</div>
+                                <div class="contact-role">Accountant</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="action-btn" id="viewAllContactsBtn">View All Contacts</button>
+                </div>
+
+                <!-- Recent Processes -->
+                <div class="panel-section">
+                    <div class="section-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        Recent Processes
+                    </div>
+                    
+                    <div class="process-item">
+                        <div class="process-header">
+                            <div class="process-name">Leave Request</div>
+                            <span class="process-status">In Progress</span>
+                        </div>
+                        <div class="process-details">
+                            <div class="process-detail">Form: HR-FRM-105</div>
+                            <div class="process-detail">Contact: James Wilson</div>
+                            <div class="process-detail">⏱️ Time: 3-5 days</div>
+                        </div>
+                    </div>
+                    
+                    <div class="process-item">
+                        <div class="process-header">
+                            <div class="process-name">Expense Reimbursement</div>
+                            <span class="process-status">Pending</span>
+                        </div>
+                        <div class="process-details">
+                            <div class="process-detail">Form: FIN-FRM-208</div>
+                            <div class="process-detail">Contact: David Chen</div>
+                            <div class="process-detail">⏱️ Time: 7-10 days</div>
+                        </div>
+                    </div>
+                    
+                    <div class="process-item">
+                        <div class="process-header">
+                            <div class="process-name">IT Equipment Request</div>
+                            <span class="process-status">Completed</span>
+                        </div>
+                        <div class="process-details">
+                            <div class="process-detail">Form: IT-FRM-307</div>
+                            <div class="process-detail">Contact: Marcus R.</div>
+                            <div class="process-detail">⏱️ Time: 10 days</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Search History -->
+                <div class="panel-section">
+                    <div class="section-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        Recent Searches
+                    </div>
+                    <div class="search-tags">
+                        <span class="search-tag" data-query="vacation policy">🔍 vacation policy</span>
+                        <span class="search-tag" data-query="it manager">🔍 it manager</span>
+                        <span class="search-tag" data-query="expense form">🔍 expense form</span>
+                        <span class="search-tag" data-query="meeting room">🔍 meeting room</span>
+                        <span class="search-tag" data-query="remote work">🔍 remote work</span>
+                        <span class="search-tag" data-query="training schedule">🔍 training</span>
+                        <span class="search-tag" data-query="health insurance">🔍 health insurance</span>
+                        <span class="search-tag" data-query="travel approval">🔍 travel approval</span>
+                    </div>
+                    <button class="action-btn" id="clearSearchBtn">Clear Search History</button>
+                </div>
+
+                <!-- Chat Settings -->
+                <div class="panel-section">
+                    <div class="section-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                        Settings
+                    </div>
+                    
+                    <div class="settings-option" id="exportChatBtn">
+                        <div class="settings-info">
+                            <span class="settings-icon">💾</span>
+                            <div>
+                                <div class="settings-text">Export Chat</div>
+                                <div class="settings-subtext">Save as PDF, TXT, or JSON</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-option" id="shareChatBtn">
+                        <div class="settings-info">
+                            <span class="settings-icon">📤</span>
+                            <div>
+                                <div class="settings-text">Share Chat</div>
+                                <div class="settings-subtext">Send to colleague</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-option" id="muteNotifBtn">
+                        <div class="settings-info">
+                            <span class="settings-icon">🔕</span>
+                            <div>
+                                <div class="settings-text">Mute Notifications</div>
+                                <div class="settings-subtext">Silent mode</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-option" id="textSizeBtn">
+                        <div class="settings-info">
+                            <span class="settings-icon">📏</span>
+                            <div>
+                                <div class="settings-text">Text Size</div>
+                                <div class="settings-subtext">Small · Medium · Large</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
